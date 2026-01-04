@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+}
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Screen dim + clicks block */
+.focus-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease;
+}
+
+/* Overlay active */
+.focus-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ================= SLIDE CARD ================= */
+
+.slide-card {
+  position: fixed;
+  top: -760px;
+  left: 50%;
+
+  width: 94%;
+  max-width: 660px;
+  padding: 60px;
+
+  background: linear-gradient(
+    180deg,
+    #141414,
+    #050505
+  );
+
+  border-radius: 40px;
+  text-align: center;
+  z-index: 1000;
+
+  transform-style: preserve-3d;
+  transform:
+    translateX(-50%)
+    perspective(2000px)
+    rotateX(18deg)
+    scale(0.94);
+
+  box-shadow:
+    0 140px 260px rgba(0,0,0,0.95),
+    0 40px 80px rgba(0, 229, 255, 0.08);
+
+  transition:
+    top 2.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 2.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+.slide-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+
+  background: radial-gradient(
+    140% 90% at 50% 0%,
+    rgba(0,229,255,0.22),
+    rgba(255,255,255,0.03) 45%,
+    transparent 70%
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    inset 0 -70px 140px rgba(0,0,0,0.95);
+
+  pointer-events: none;
+}
+
+
+.slide-card::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -22px;
+  height: 30px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(0,229,255,0.25),
+    rgba(0,0,0,0.95)
+  );
+
+  border-radius: 0 0 28px 28px;
+  filter: blur(10px);
+  transform: translateZ(-1px);
+  pointer-events: none;
+}
+
+.slide-card.active {
+  top: 32%;
+  transform:
+    translate(-50%, -50%)
+    perspective(2000px)
+    rotateX(0deg)
+    scale(1);
+}
+.slide-card.active {
+  animation: cardFloat 6s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+  0% {
+    transform:
+      translate(-50%, -50%)
+      perspective(2000px)
+      rotateX(0deg)
+      rotateY(0deg);
+  }
+  50% {
+    transform:
+      translate(-50%, -56%)
+      perspective(2000px)
+      rotateX(5deg)
+      rotateY(-6deg);
+  }
+  100% {
+    transform:
+      translate(-50%, -50%)
+      perspective(2000px)
+      rotateX(0deg)
+      rotateY(0deg);
+  }
+}
+
+
+
+
+/* ================= TEXT ================= */
+
+.main-title {
+  font-size: 78px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  background: linear-gradient(
+    180deg,
+    #e8ffff 0%,
+    #6feeff 45%,
+    #00cfe6 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.6),
+    0 10px 30px rgba(0, 229, 255, 0.35),
+    0 30px 70px rgba(0, 0, 0, 0.95);
+}
+
+
+.tagline {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+
+/* ================= QUICK POINTS ================= */
+
+.highlights {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.highlight-tag {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: #d9fbff;
+
+  padding: 12px 20px;
+  border-radius: 999px;
+
+  background:
+    radial-gradient(
+      120% 120% at 50% 0%,
+      rgba(0, 229, 255, 0.18),
+      rgba(0, 229, 255, 0.05)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.75),
+    0 18px 36px rgba(0, 229, 255, 0.22);
+}
+
+.quick-points {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 34px;   /* 👈 YAHI MAIN FIX HAI */
+}
+
+/* ================= CTA ================= */
+
+.esummit-btn {
+  display: inline-block;
+  padding: 18px 52px;
+  border-radius: 999px;
+
+  background:
+    radial-gradient(
+      140% 140% at 50% 0%,
+      rgba(0, 229, 255, 0.28),
+      rgba(0, 229, 255, 0.08)
+    );
+
+  color: #ecfeff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-decoration: none;
+
+  /* 🔹 SOFT by default */
+  /* box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.55),
+    0 12px 28px rgba(0, 229, 255, 0.25); */
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+
+.esummit-btn:hover {
+  transform: translateY(-2px) scale(1.01);
+
+  background:
+    radial-gradient(
+      140% 140% at 50% 0%,
+      rgba(0, 229, 255, 0.32),
+      rgba(0, 229, 255, 0.12)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.65),
+    0 18px 36px rgba(0, 229, 255, 0.38);
+}
+
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+  .slide-card {
+    padding: 44px 26px;
+    border-radius: 30px;
+    max-width: 94%;
+  }
+
+  .slide-card.active {
+    top: 38%;
+  }
+
+  .main-title {
+    font-size: 52px;
+    letter-spacing: 1.5px;
+  }
+
+  .tagline {
+    font-size: 14px;
+  }
+}
+
+/* ================= FLOAT ================= */
+
+@keyframes cardFloat {
+  0% {
+    transform: translate(-50%, -50%) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translate(-50%, -54%) rotateX(4deg) rotateY(-4deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotateX(0deg) rotateY(0deg);
+  }
+}
